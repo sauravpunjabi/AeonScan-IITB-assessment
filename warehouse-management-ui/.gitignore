@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
 # Environment files (the example is committed)
 .env
 .env.*
