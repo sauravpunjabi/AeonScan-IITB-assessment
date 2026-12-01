@@ -1,8 +1,9 @@
-import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router'
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
 import AuthProvider from './AuthProvider.jsx'
 import { ROLE_LABELS, SECTIONS, sectionsFor, useAuth } from './auth.js'
 import Layout from './Layout.jsx'
 import Login from './pages/Login.jsx'
+import Warehouse from './pages/Warehouse.jsx'
 
 export default function App() {
   return (
@@ -11,8 +12,8 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route element={<RequireLogin />}>
-            <Route path="/" element={<Placeholder title="Floor map" />} />
-            <Route path="/locations/:code" element={<LocationPlaceholder />} />
+            <Route path="/" element={<Warehouse />} />
+            <Route path="/locations/:code" element={<Warehouse />} />
             <Route path="/shuttle" element={<Placeholder title="Shuttle" />} />
             <Route path="/dashboard" element={<RequireRole path="/dashboard"><Placeholder title="Dashboard" /></RequireRole>} />
             <Route path="/users" element={<RequireRole path="/users"><Placeholder title="Users" /></RequireRole>} />
@@ -67,11 +68,6 @@ function Placeholder({ title }) {
       <p className="mt-2 text-steel">This page is being built.</p>
     </section>
   )
-}
-
-function LocationPlaceholder() {
-  const { code } = useParams()
-  return <Placeholder title={`Location ${code.toUpperCase()}`} />
 }
 
 function NotFound() {
