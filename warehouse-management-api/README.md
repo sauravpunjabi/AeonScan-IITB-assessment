@@ -1,6 +1,6 @@
 # Warehouse Management API
 
-Django REST Framework backend for the warehouse management take-home. It stores a 5×5 warehouse floor (A1 is the transfer point), pallet stock and its history, one shuttle, and three user roles. The React UI is a separate repository, which also holds the project-level documentation (README, DESIGN, AI_USAGE).
+Django REST Framework backend for the warehouse management take-home. It stores a 5×5 warehouse floor (A1 is the transfer point), pallet stock and its history, one shuttle, and three user roles. The React UI is in the sibling folder [`warehouse-management-ui/`](../warehouse-management-ui); the project-level documentation is at the repository root: [README](../README.md), [DESIGN](../DESIGN.md) and [AI_USAGE](../AI_USAGE.md). Run every command below from this folder.
 
 ## Requirements
 
