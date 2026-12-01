@@ -2,7 +2,10 @@ import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } fro
 import AuthProvider from './AuthProvider.jsx'
 import { ROLE_LABELS, SECTIONS, sectionsFor, useAuth } from './auth.js'
 import Layout from './Layout.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import Login from './pages/Login.jsx'
+import Shuttle from './pages/Shuttle.jsx'
+import Users from './pages/Users.jsx'
 import Warehouse from './pages/Warehouse.jsx'
 
 export default function App() {
@@ -14,9 +17,9 @@ export default function App() {
           <Route element={<RequireLogin />}>
             <Route path="/" element={<Warehouse />} />
             <Route path="/locations/:code" element={<Warehouse />} />
-            <Route path="/shuttle" element={<Placeholder title="Shuttle" />} />
-            <Route path="/dashboard" element={<RequireRole path="/dashboard"><Placeholder title="Dashboard" /></RequireRole>} />
-            <Route path="/users" element={<RequireRole path="/users"><Placeholder title="Users" /></RequireRole>} />
+            <Route path="/shuttle" element={<Shuttle />} />
+            <Route path="/dashboard" element={<RequireRole path="/dashboard"><Dashboard /></RequireRole>} />
+            <Route path="/users" element={<RequireRole path="/users"><Users /></RequireRole>} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
@@ -54,18 +57,6 @@ function RequireRole({ path, children }) {
       <Link to="/" className="font-display mt-6 inline-flex min-h-11 items-center rounded bg-ink px-5 font-semibold text-white">
         Go to the floor map
       </Link>
-    </section>
-  )
-}
-
-// Placeholders for pages built in later phases.
-function Placeholder({ title }) {
-  return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title" className="font-display text-3xl font-semibold">
-        {title}
-      </h1>
-      <p className="mt-2 text-steel">This page is being built.</p>
     </section>
   )
 }
