@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-semi-condensed/600.css";
+
+@theme {
+  --color-concrete: #e8ebe9;
+  --color-ink: #17212b;
+  --color-steel: #5a6772;
+  --color-safety: #f2c200;
+  --color-free: #1d7a46;
+  --color-occupied: #b8312b;
+  --font-display: "Barlow Semi Condensed", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-concrete);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* On the dark header, focus uses floor-marking yellow. */
+  .on-ink :focus-visible {
+    outline-color: var(--color-safety);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Yellow and black floor marking, reserved for the A1 transfer point. */
+@utility hazard {
+  background-image: repeating-linear-gradient(-45deg, var(--color-safety) 0 6px, var(--color-ink) 6px 12px);
+}
